@@ -7,6 +7,20 @@ import os
 np.random.seed(42)
 
 # -----------------------
+# Figure output
+# -----------------------
+FIG_DIR = "figures"
+os.makedirs(FIG_DIR, exist_ok=True)
+
+def savefig(stem):
+    """Save current figure as both PNG (for the README) and PDF (for the LaTeX paper)."""
+    plt.tight_layout()
+    for ext in ("png", "pdf"):
+        path = os.path.join(FIG_DIR, f"{stem}.{ext}")
+        plt.savefig(path, dpi=150, bbox_inches="tight")
+    print(f"Saved: {os.path.join(FIG_DIR, stem)}.{{png,pdf}}")
+
+# -----------------------
 # Data
 # -----------------------
 def load_mnist():
@@ -540,6 +554,7 @@ plt.ylabel("Loss")
 plt.title("Training Loss Comparison")
 plt.legend()
 plt.grid(True)
+savefig("fig_optimizer_loss")
 plt.show()
 
 plt.figure()
@@ -551,6 +566,7 @@ plt.ylabel("Gradient Norm")
 plt.title("Gradient Norm Comparison")
 plt.legend()
 plt.grid(True)
+savefig("fig_optimizer_gradnorm")
 plt.show()
 
 plt.figure()
@@ -562,6 +578,7 @@ plt.ylabel("Loss")
 plt.title("SGD Regularization Comparison")
 plt.legend()
 plt.grid(True)
+savefig("fig_reg_loss")
 plt.show()
 
 plt.figure()
@@ -573,6 +590,7 @@ plt.ylabel("Gradient Norm")
 plt.title("Gradient Norm - Regularization Comparison")
 plt.legend()
 plt.grid(True)
+savefig("fig_reg_gradnorm")
 plt.show()
 
 plt.figure()
@@ -584,6 +602,7 @@ plt.ylabel("Loss")
 plt.title("SGD Activation Comparison")
 plt.legend()
 plt.grid(True)
+savefig("fig_activation_loss")
 plt.show()
 
 plt.figure()
@@ -595,4 +614,5 @@ plt.ylabel("Gradient Norm")
 plt.title("Gradient Norm - Activation Comparison")
 plt.legend()
 plt.grid(True)
+savefig("fig_activation_gradnorm")
 plt.show()
